@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f766e">
+  <title>Panel Voucher Hotspot</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='app.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body class="dashboard-shell" data-csrf-token="{{ csrf_token }}">
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="{{ url_for('dashboard') }}">
+        <span class="brand-mark">VH</span>
+        <span><strong>Voucher Hub</strong><small>Panel reseller hotspot</small></span>
+      </a>
+      <div class="account-menu">
+        <span class="account-avatar">{{ username[:1]|upper }}</span>
+        <span class="account-name">{{ username }}</span>
+        <form method="post" action="{{ url_for('logout') }}"><button class="logout-button" type="submit">Keluar</button></form>
+      </div>
+    </div>
+  </header>
+
+  <main class="container page-content">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">DASHBOARD RESELLER</p>
+        <h1>Cek voucher tanpa ribet.</h1>
+        <p class="hero-copy">Lihat status voucher, detail pemakaian, dan putus sesi aktif langsung dari satu panel.</p>
+      </div>
+      <div class="hero-orb" aria-hidden="true"><span>⌁</span></div>
+    </section>
+
+    <section class="search-card">
+      <div class="section-heading"><div><p class="eyebrow">PENCARIAN VOUCHER</p><h2>Masukkan kode voucher</h2></div><span class="live-dot">Router terhubung</span></div>
+      <form id="check-form" class="search-form">
+        <label class="sr-only" for="voucher-input">Kode voucher</label>
+        <div class="search-row">
+          <div class="input-wrap"><span class="input-icon">⌕</span><input id="voucher-input" name="voucher" placeholder="Contoh: 45679642" autocomplete="off" maxlength="64" required></div>
+          <button class="button primary" type="submit">Cek voucher <span>→</span></button>
+        </div>
+        <p class="helper-text">Gunakan kode voucher persis seperti yang tercatat di MikroTik.</p>
+      </form>
+    </section>
+
+    <section id="result-section" class="result-section hidden" aria-live="polite"></section>
+    <p id="empty-state" class="empty-state"><span class="empty-icon">⌁</span>Hasil pengecekan akan tampil di sini.</p>
+  </main>
+
+  <dialog id="confirm-dialog" class="confirm-dialog">
+    <div class="dialog-icon">!</div><p class="eyebrow">KONFIRMASI AKSI</p><h2>Putuskan sesi hotspot?</h2><p id="confirm-copy"></p>
+    <div class="dialog-actions"><button id="cancel-kick" class="button secondary">Batal</button><button id="confirm-kick" class="button danger">Ya, putuskan</button></div>
+  </dialog>
+  <div id="toast" class="toast" role="status"></div>
+  <script>{{ inline_script | safe }}</script>
+</body>
+</html>

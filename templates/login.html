@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f766e">
+  <title>Voucher Hub · Masuk</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='app.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body class="auth-shell">
+  <main class="auth-layout">
+    <section class="auth-intro"><span class="brand-mark large">VH</span><p class="eyebrow">PANEL VOUCHER HOTSPOT</p><h1>Kelola voucher dengan lebih tenang.</h1><p>Panel sederhana untuk reseller mengecek status voucher dan mengakhiri sesi hotspot yang masih aktif.</p></section>
+    <section class="auth-card"><div class="auth-card-heading"><p class="eyebrow">SELAMAT DATANG</p><h2>Masuk ke panel</h2><p>Gunakan akun reseller yang sudah terdaftar.</p></div>
+      {% if error %}<div class="alert error">{{ error }}</div>{% endif %}
+      {% if demo_mode %}<div class="alert info">Mode demo aktif. Gunakan <strong>reseller</strong> dan <strong>demo123</strong>.</div>{% endif %}
+      <form method="post" class="stack-form"><label>Username<input name="username" autocomplete="username" placeholder="Nama pengguna" required></label><label>Password<input name="password" type="password" autocomplete="current-password" placeholder="••••••••" required></label><button class="button primary" type="submit">Masuk ke dashboard <span>→</span></button></form>
+    </section>
+  </main>
+</body>
+</html>

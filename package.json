@@ -1,0 +1,12 @@
+{
+  "name": "botrh-voucher-web",
+  "private": true,
+  "scripts": {
+    "build:css": "tailwindcss -i ./static/tailwind.css -o ./static/app.css --minify",
+    "watch:css": "tailwindcss -i ./static/tailwind.css -o ./static/app.css --watch"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.1.0",
+    "tailwindcss": "^4.1.0"
+  }
+}

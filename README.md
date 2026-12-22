@@ -2,6 +2,8 @@
 
 Panel web ringan untuk reseller hotspot MikroTik. Project ini mengubah alur BotRH menjadi dashboard web berbahasa Indonesia untuk mengecek status voucher dan memutus sesi hotspot yang masih aktif.
 
+![Preview dashboard](docs/dashboard-preview.svg)
+
 ## Fitur
 
 - Login reseller.
